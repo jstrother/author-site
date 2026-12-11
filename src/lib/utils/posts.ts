@@ -1,0 +1,90 @@
+import type { Component } from 'svelte';
+
+export interface PostFrontmatter {
+	title: string;
+	date: string;
+	summary: string;
+	tags?: string[];
+	published?: boolean;
+}
+
+export interface PostSummary extends PostFrontmatter {
+	slug: string;
+	readingTimeMinutes: number;
+}
+
+export interface PostDetail extends PostSummary {
+	component: Component;
+}
+
+interface MdsvexModule {
+	default: Component;
+	metadata: PostFrontmatter;
+}
+
+function estimateReadingTime(rawMarkdown: string): number {
+	const withoutFrontmatter = rawMarkdown.replace(/^---[\s\S]*?---/, '');
+	const words = withoutFrontmatter.trim().split(/\s+/).filter(Boolean).length;
+	return Math.max(1, Math.ceil(words / 225));
+}
+
+function slugFromPath(filepath: string): string {
+	return filepath.split('/').pop()?.replace(/\.md$/, '') ?? '';
+}
+
+export function getAllPosts(): PostSummary[] {
+	const modules = import.meta.glob<MdsvexModule>('/src/posts/*.md', { eager: true });
+	const rawFiles = import.meta.glob<string>('/src/posts/*.md', {
+		eager: true,
+		query: '?raw',
+		import: 'default'
+	});
+
+	const posts: PostSummary[] = [];
+
+	for (const [path, mod] of Object.entries(modules)) {
+		const meta = mod.metadata;
+		if (meta?.published === false) continue;
+
+		const slug = slugFromPath(path);
+		const raw = rawFiles[path] ?? '';
+
+		posts.push({
+			slug,
+			title: meta.title,
+			date: meta.date,
+			summary: meta.summary,
+			tags: meta.tags ?? [],
+			published: meta.published ?? true,
+			readingTimeMinutes: estimateReadingTime(raw)
+		});
+	}
+
+	return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+export function getPostBySlug(slug: string): PostDetail | null {
+	const modules = import.meta.glob<MdsvexModule>('/src/posts/*.md', { eager: true });
+	const rawFiles = import.meta.glob<string>('/src/posts/*.md', {
+		eager: true,
+		query: '?raw',
+		import: 'default'
+	});
+
+	const matchPath = Object.keys(modules).find((path) => slugFromPath(path) === slug);
+	if (!matchPath) return null;
+
+	const mod = modules[matchPath];
+	if (mod.metadata?.published === false) return null;
+
+	return {
+		slug,
+		title: mod.metadata.title,
+		date: mod.metadata.date,
+		summary: mod.metadata.summary,
+		tags: mod.metadata.tags ?? [],
+		published: mod.metadata.published ?? true,
+		readingTimeMinutes: estimateReadingTime(rawFiles[matchPath] ?? ''),
+		component: mod.default
+	};
+}

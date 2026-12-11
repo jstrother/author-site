@@ -1,0 +1,8 @@
+{
+	"recommendations": [
+		"svelte.svelte-vscode",
+		"esbenp.prettier-vscode",
+		"mdsvex.vscode-pfm",
+		"dbaeumer.vscode-eslint"
+	]
+}
