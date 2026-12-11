@@ -53,5 +53,3 @@ npm run build
 
 - Adding a Blog Post: Create a new .md file in src/posts/ with title, date, summary, tags, and published: true in its frontmatter. It will automatically appear on the blog index and in /rss.xml.
 - Updating Books & Progress: Edit src/lib/data/works.ts to update drafting progress, synopses, or release links.
-
-test
