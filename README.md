@@ -1,56 +1,31 @@
-# sv
+# Jim Strother — Author Website
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A minimalist, static, privacy-focused author website and writing logbook built with SvelteKit 3.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+- **Static & Fast:** Prerendered HTML/CSS/JS deployed to GitHub Pages with zero runtime server dependencies.
+- **Privacy-First:** No tracking scripts, third-party analytics, cookies, or data-harvesting contact forms.
+- **Saga Roadmap:** Structured data model (`src/lib/data/works.ts`) tracking novels, novellas, and lore companions across drafting and release stages.
+- **Markdown Logbook & RSS:** Blog posts authored in Markdown via `mdsvex` (`src/posts/*.md`) with automatic reading-time estimates and a prerendered `/rss.xml` feed.
+- **Dark-Slate & Amber Aesthetic:** High-contrast, distraction-free reading experience designed around long-form prose.
 
-```sh
-# create a new project
-npx sv create my-app
-```
+## Tech Stack
 
-To recreate this project with the same configuration:
+- **Framework:** SvelteKit 3 (Svelte 5 Runes mode)
+- **Language:** TypeScript (Node `#lib/*` subpath imports)
+- **Content:** `mdsvex` for Markdown-to-Svelte compilation
+- **Adapter:** `@sveltejs/adapter-static` for GitHub Pages
 
-```sh
-# recreate this project
-npx sv@1.9.0 create --template minimal --types ts --add prettier mdsvex="plugins:anchors,code-blocks,external-links,figures,page-data,toc" eslint --install npm author-site
-```
+## Project Structure
 
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+```text
+├── src/
+│   ├── lib/
+│   │   ├── components/   # Header, Footer, and shared UI components
+│   │   ├── data/         # Saga metadata and book roadmap (works.ts)
+│   │   └── utils/        # Markdown loader and reading-time helpers (posts.ts)
+│   ├── posts/            # Markdown blog entries with YAML frontmatter
+│   └── routes/           # App shell, pages, and prerendered rss.xml endpoint
+├── static/               # Static assets and GitHub Pages CNAME
+└── svelte.config.js      # Static adapter and mdsvex configuration
