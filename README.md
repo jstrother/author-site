@@ -29,3 +29,23 @@ A minimalist, static, privacy-focused author website and writing logbook built w
 │   └── routes/           # App shell, pages, and prerendered rss.xml endpoint
 ├── static/               # Static assets and GitHub Pages CNAME
 └── svelte.config.js      # Static adapter and mdsvex configuration
+
+## Local Development
+
+# Install dependencies
+npm install
+
+# Start the local dev server
+npm run dev
+
+# Run TypeScript and Svelte diagnostics
+npm run check
+
+# Generate the static production build
+npm run build
+
+## Publishing Content
+
+  - Adding a Blog Post: Create a new .md file in src/posts/ with title, date, summary, tags, and published: true in its frontmatter. It will automatically appear on the blog index and in /rss.xml.
+  - Updating Books & Progress: Edit src/lib/data/works.ts to update drafting progress, synopses, or release links.
+  
