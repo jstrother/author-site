@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { site } from '#lib/data/site.ts';
+  import { sagaMetadata } from  '#lib/data/works.ts';
 	import { page } from '$app/state';
   import { resolve } from '$app/paths';
 
@@ -6,7 +8,7 @@
 		{ href: '/', label: 'Home' },
 		{ href: '/about', label: 'About' },
 		{ href: '/books', label: 'Books & More' },
-		{ href: '/blog', label: 'Blog' },
+		{ href: '/logbook', label: 'Logbook' },
 		{ href: '/press-kit', label: 'Press Kit' },
 		{ href: '/contact', label: 'Contact' }
 	] as const;
@@ -21,8 +23,8 @@
 <header class="site-header">
 	<div class="container header-inner">
 		<a href={resolve('/')} class="brand">
-			<span class="brand-name">Jim Strother</span>
-			<span class="brand-tag">Sci-Fi Saga</span>
+			<span class="brand-name">{site.authorName}</span>
+			<span class="brand-tag">{sagaMetadata.title}</span>
 		</a>
 
 		<nav aria-label="Primary navigation">

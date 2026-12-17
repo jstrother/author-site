@@ -15,45 +15,47 @@ export interface SagaWork {
 }
 
 export const sagaMetadata = {
-	title: 'Untitled Sci-Fi Saga',
+	title: 'A Tale of Two Worlds',
 	tagline: 'From the long dark toward a hard-won dawn.',
 	elevatorPitch:
-		'A multi-arc science fiction saga exploring survival, memory, and the slow, stubborn work of rebuilding hope across fractured worlds.'
+		'A multi-arc science fiction saga exploring themes of friendship and betrayal, helpless and hope.'
 };
 
 export const works: SagaWork[] = [
 	{
-		slug: 'book-one',
-		title: 'Book One (Working Title)',
-		seriesOrder: 'Arc I · Book 1',
+		slug: 'reprisal',
+		title: 'Reprisal (Working Title)',
+		seriesOrder: `The Fourth Tale · Humanity's Gambit · Book 1`,
 		format: 'Novel',
 		status: 'Drafting',
-		progress: 35,
-		logline: 'A placeholder logline introducing your protagonist, the central conflict, and the stakes.',
+		progress: 15,
+		logline: `What would you do if your family's name was ruined?`,
 		synopsis:
-			'Swap this out with a two- or three-sentence blurb when you are ready to share the premise of the opening novel.',
+			`After her father's execution for treason, Salya Wren launches a raid on humanity's enemy, the Commonwealth, in a desparate bid to restore her family's honor.`,
 		releaseNote: 'First draft underway'
 	},
 	{
-		slug: 'book-two',
-		title: 'Book Two (Working Title)',
-		seriesOrder: 'Arc I · Book 2',
+		slug: 'deception',
+		title: 'Deception (Working Title)',
+		seriesOrder: `The Fourth Tale · Humanity's Gambit · Book 2`,
 		format: 'Novel',
 		status: 'Outlining',
-		logline: 'The consequences of the first book widen the conflict across the system.',
+    progress: 0,
+		logline: `Can't give out spoilers for the first book!`,
 		synopsis:
-			'Planned continuation of the opening arc. Details will unlock as Book One moves into revision.',
+			'Planned continuation of the opening arc. Details will unlock as Book One gets released.',
 		releaseNote: 'In structural outline'
 	},
 	{
-		slug: 'world-primer',
-		title: 'Field Notes & Timeline Primer',
-		seriesOrder: 'Companion · 0.5',
-		format: 'Lore Companion',
+		slug: 'breakout',
+		title: 'Breakout (Working Title)',
+		seriesOrder: `The Fourth Tale · Humanity's Gambit · Book 3`,
+		format: 'Novel',
 		status: 'Planned',
-		logline: 'Key factions, star charts, and historical turning points leading up to Book One.',
+    progress: 0,
+		logline: 'The idea is there, and a general outline is jotted down.',
 		synopsis:
-			'A reader-friendly reference guide designed to accompany the main novels without spoilers.',
-		releaseNote: 'Releasing alongside Book One'
+			'Staying mum for now...',
+		releaseNote: 'Planned'
 	}
 ];

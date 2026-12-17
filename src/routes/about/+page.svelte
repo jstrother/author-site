@@ -18,7 +18,7 @@
 		This workshop is built as a quiet, static reading room: no cookies, no analytics scripts, and no
 		pop-ups. If you want to follow progress on the first draft, subscribe via the
 		<a href={resolve('/rss.xml')}>RSS feed</a> or check the
-		<a href={resolve('/blog')}>blog</a>.
+		<a href={resolve('/logbook')}>logbook</a>.
 	</p>
 
 	<h2>Media &amp; Inquiries</h2>
