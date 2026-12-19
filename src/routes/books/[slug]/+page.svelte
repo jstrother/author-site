@@ -4,50 +4,71 @@
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+	const work = $derived(data.work);
+	const canBuy = $derived(Boolean(work.readyForSale && work.buyLinks && work.buyLinks.length > 0));
 </script>
 
 <svelte:head>
-	<title>{data.work.title} — {site.authorName}</title>
-	<meta name="description" content={data.work.logline} />
+	<title>{work.title} — {site.authorName}</title>
+	<meta name="description" content={work.logline} />
 </svelte:head>
 
 <article class="book-detail">
 	<a class="back-link" href={resolve('/books')}>← Back to Books &amp; Saga Roadmap</a>
 
-	<header class="book-head">
-		<div class="meta-row">
-			<span class="order">{data.work.seriesOrder} · {data.work.format}</span>
-			<span class="status status-{data.work.status.toLowerCase()}">{data.work.status}</span>
-		</div>
-		<h1>{data.work.title}</h1>
-		<p class="logline">{data.work.logline}</p>
-
-		{#if data.work.readyForSale && data.work.buyLinks && data.work.buyLinks.length > 0}
-			<div class="buy-action">
-				<a class="btn primary" href={resolve('/books/[slug]/buy', { slug: data.work.slug })}>
-					Buy Now →
-				</a>
-			</div>
+	<header class="book-head" class:has-cover={Boolean(work.coverImage)}>
+		{#if work.coverImage}
+			<a
+				class="cover-thumb"
+				href={resolve('/books/[slug]/cover', { slug: work.slug })}
+				aria-label="View full-size cover art for {work.title}"
+			>
+				<img
+					src={work.coverImage}
+					alt="Cover thumbnail for {work.title}"
+					width="240"
+					height="360"
+					decoding="async"
+				/>
+				<span class="thumb-caption">View full cover →</span>
+			</a>
 		{/if}
+
+		<div class="book-summary">
+			<div class="meta-row">
+				<span class="order">{work.seriesOrder} · {work.format}</span>
+				<span class="status status-{work.status.toLowerCase()}">{work.status}</span>
+			</div>
+			<h1>{work.title}</h1>
+			<p class="logline">{work.logline}</p>
+
+			{#if canBuy}
+				<div class="buy-action">
+					<a class="btn primary" href={resolve('/books/[slug]/buy', { slug: work.slug })}>
+						Buy Now →
+					</a>
+				</div>
+			{/if}
+		</div>
 	</header>
 
 	<section class="synopsis">
 		<h2>About the Book</h2>
-		<p>{data.work.synopsis}</p>
+		<p>{work.synopsis}</p>
 	</section>
 
-	{#if typeof data.work.progress === 'number'}
+	{#if typeof work.progress === 'number'}
 		<section class="progress-panel">
 			<div class="progress-labels">
-				<span>{data.work.releaseNote}</span>
-				<span>{data.work.progress}%</span>
+				<span>{work.releaseNote}</span>
+				<span>{work.progress}%</span>
 			</div>
 			<div class="progress-track">
-				<div class="progress-fill" style="width: {data.work.progress}%"></div>
+				<div class="progress-fill" style="width: {work.progress}%"></div>
 			</div>
 		</section>
-	{:else if data.work.releaseNote}
-		<p class="release-note">{data.work.releaseNote}</p>
+	{:else if work.releaseNote}
+		<p class="release-note">{work.releaseNote}</p>
 	{/if}
 </article>
 
@@ -64,10 +85,46 @@
 		font-size: 0.9rem;
 		margin-bottom: 1.5rem;
 	}
+	.back-link:hover {
+		text-decoration: underline;
+	}
 	.book-head {
 		padding-bottom: 2rem;
 		border-bottom: 1px solid var(--border, #262b36);
 		margin-bottom: 2rem;
+	}
+	.book-head.has-cover {
+		display: grid;
+		grid-template-columns: minmax(110px, 140px) 1fr;
+		gap: 1.5rem;
+		align-items: start;
+	}
+	.cover-thumb {
+		display: block;
+		border: 1px solid var(--border, #262b36);
+		border-radius: 8px;
+		overflow: hidden;
+		background: var(--surface, #161920);
+		text-decoration: none;
+		transition: border-color 0.15s ease;
+	}
+	.cover-thumb:hover {
+		border-color: var(--accent, #f59e0b);
+	}
+	.cover-thumb img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 2 / 3;
+		height: auto;
+		object-fit: cover;
+	}
+	.thumb-caption {
+		display: block;
+		padding: 0.45rem 0.6rem;
+		font-size: 0.75rem;
+		color: var(--accent, #f59e0b);
+		text-align: center;
+		border-top: 1px solid var(--border, #262b36);
 	}
 	.meta-row {
 		display: flex;
@@ -150,5 +207,14 @@
 	.release-note {
 		font-size: 0.9rem;
 		color: var(--accent, #f59e0b);
+	}
+
+	@media (max-width: 640px) {
+		.book-head.has-cover {
+			grid-template-columns: 1fr;
+		}
+		.cover-thumb {
+			max-width: 140px;
+		}
 	}
 </style>

@@ -18,6 +18,7 @@ export interface SagaWork {
 	logline: string;
 	synopsis: string;
 	releaseNote: string;
+  coverImage?: string;
   readyForSale?: boolean;
 	buyLinks?: BuyLink[];
 }
