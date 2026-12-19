@@ -19,6 +19,7 @@
 	/* Layout & spacing */
 	--max-width: 72rem;
 	--prose-width: 66ch;
+	--gutter: clamp(1.25rem, 5vw, 2.5rem);
 	--radius-sm: 6px;
 	--radius-md: 12px;
 	--transition-fast: 160ms ease;
@@ -42,6 +43,7 @@ html {
 	font-family: var(--font-sans);
 	line-height: 1.65;
 	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
 	scroll-behavior: smooth;
 }
 
@@ -51,6 +53,29 @@ body {
 	background: transparent;
 	color: var(--color-text);
 	font-family: var(--font-sans);
+	overflow-x: clip;
+}
+
+img,
+picture,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+svg.icon,
+.icon {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 1em;
+	height: 1em;
+}
+
+a,
+button {
+	-webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -72,10 +97,8 @@ a:focus-visible {
 }
 
 .container {
-	width: 100%;
-	max-width: var(--max-width);
+	width: min(var(--max-width), 100% - var(--gutter));
 	margin-inline: auto;
-	padding-inline: clamp(1rem, 4vw, 2rem);
 }
 
 .prose {
@@ -83,6 +106,7 @@ a:focus-visible {
 	font-family: var(--font-serif);
 	font-size: 1.0625rem;
 	line-height: 1.78;
+	overflow-wrap: break-word;
 }
 
 :is(a, button)[data-variant='clear'],

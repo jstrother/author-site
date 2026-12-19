@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-  import { site } from '#lib/data/site.ts';
+	import { site } from '#lib/data/site.ts';
 	import Footer from '#lib/components/Footer.svelte';
 	import Header from '#lib/components/Header.svelte';
 	import type { LayoutProps } from './$types';
@@ -175,7 +175,7 @@
 		position: relative;
 		z-index: 1;
 		flex: 1;
-		width: min(72rem, 100% - 2.5rem);
+		width: min(var(--max-width, 72rem), 100% - var(--gutter, 2.5rem));
 		margin: 0 auto;
 		padding-top: 1.5rem;
 		background: transparent;
