@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { site } from '#lib/data/site.ts';
 	import { sagaMetadata, works } from '#lib/data/works.ts';
 </script>
@@ -15,17 +16,18 @@
 
 <div class="works-grid">
 	{#each works as work (work.slug)}
-		<article id={work.slug} class="work-card">
+		<article class="work-card">
 			<div class="card-top">
 				<span class="order">{work.seriesOrder} · {work.format}</span>
 				<span class="status status-{work.status.toLowerCase()}">{work.status}</span>
 			</div>
 
-			<h2>{work.title}</h2>
+			<h2>
+				<a href={resolve('/books/[slug]', { slug: work.slug })}>{work.title}</a>
+			</h2>
 			<p class="logline">{work.logline}</p>
-			<p class="synopsis">{work.synopsis}</p>
 
-			{#if typeof work.progress === 'number' && work.progress > 0}
+			{#if typeof work.progress === 'number'}
 				<div class="progress-wrap">
 					<div class="progress-labels">
 						<span>{work.releaseNote}</span>
@@ -39,13 +41,9 @@
 				<p class="release-note">{work.releaseNote}</p>
 			{/if}
 
-			{#if work.buyLinks && work.buyLinks.length > 0}
-				<div class="buy-links">
-					{#each work.buyLinks as link (link.url)}
-						<a href={link.url} rel="external noopener noreferrer" target="_blank">{link.label}</a>
-					{/each}
-				</div>
-			{/if}
+			<a class="details-link" href={resolve('/books/[slug]', { slug: work.slug })}>
+				View Details →
+			</a>
 		</article>
 	{/each}
 </div>
@@ -98,19 +96,25 @@
 	h2 {
 		margin: 0 0 0.5rem;
 	}
-	.logline {
-		font-weight: 500;
-		margin: 0 0 0.75rem;
+	h2 a {
+		color: var(--text, #f3f4f6);
+		text-decoration: none;
 	}
-	.synopsis {
+	h2 a:hover {
+		color: var(--accent, #f59e0b);
+	}
+	.logline {
 		color: var(--text-muted, #9ca3af);
-		line-height: 1.65;
+		line-height: 1.6;
 		margin: 0 0 1.25rem;
 	}
 	.release-note {
 		font-size: 0.875rem;
 		color: var(--accent, #f59e0b);
-		margin: 0;
+		margin: 0 0 1rem;
+	}
+	.progress-wrap {
+		margin-bottom: 1.25rem;
 	}
 	.progress-labels {
 		display: flex;
@@ -129,19 +133,13 @@
 		height: 100%;
 		background: var(--accent, #f59e0b);
 	}
-	.buy-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 1.25rem;
-	}
-	.buy-links a {
-		padding: 0.45rem 0.9rem;
-		border-radius: 6px;
-		background: var(--accent, #f59e0b);
-		color: #0f1115;
-		font-weight: 600;
-		font-size: 0.875rem;
+	.details-link {
+		color: var(--accent, #f59e0b);
 		text-decoration: none;
+		font-weight: 500;
+		font-size: 0.9rem;
+	}
+	.details-link:hover {
+		text-decoration: underline;
 	}
 </style>
