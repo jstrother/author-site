@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { site } from '#lib/data/site.ts';
+  import { sagaMetadata } from '#lib/data/works.ts';
 </script>
 
 <svelte:head>
@@ -8,22 +8,83 @@
 	<meta name="description" content="About science fiction author {site.authorName}." />
 </svelte:head>
 
-<article class="about">
-	<h1>About</h1>
+<article class="about-page">
+	<header class="about-head" class:has-photo={Boolean(site.authorPhoto)}>
+		{#if site.authorPhoto}
+			<figure class="author-photo">
+				<img
+					src={site.authorPhoto}
+					alt="Portrait of {site.authorName}"
+					width="320"
+					height="400"
+					decoding="async"
+				/>
+			</figure>
+		{/if}
 
-	<p>{site.standardBio}</p>
+		<div class="about-intro">
+			<h1>About {site.authorName}</h1>
+			<p class="lead">
+				Science fiction author writing <em>{sagaMetadata.title}</em>—a multi-arc saga exploring
+				friendship and betrayal, helplessness and hope.
+			</p>
+		</div>
+	</header>
 
-	<h2>About This Site</h2>
-	<p>
-		This workshop is built as a quiet, static reading room: no cookies, no analytics scripts, and no
-		pop-ups. If you want to follow progress on the first draft, subscribe via the
-		<a href={resolve('/rss.xml')}>RSS feed</a> or check the
-		<a href={resolve('/logbook')}>logbook</a>.
-	</p>
-
-	<h2>Media &amp; Inquiries</h2>
-	<p>
-		For cover assets, approved bios, or interview details, visit the
-		<a href={resolve('/press-kit')}>Press Kit</a>.
-	</p>
+	<section class="bio">
+		<!-- Your existing bio paragraphs go here -->
+	</section>
 </article>
+
+<style>
+	.about-page {
+		max-width: 65ch;
+		margin: 0 auto;
+		padding: 1rem 0 3rem;
+	}
+	.about-head {
+		padding-bottom: 2rem;
+		border-bottom: 1px solid var(--border, #262b36);
+		margin-bottom: 2rem;
+	}
+	.about-head.has-photo {
+		display: grid;
+		grid-template-columns: minmax(140px, 200px) 1fr;
+		gap: 1.75rem;
+		align-items: center;
+	}
+	.author-photo {
+		margin: 0;
+		border: 1px solid var(--border, #262b36);
+		border-radius: 8px;
+		overflow: hidden;
+		background: var(--surface, #161920);
+	}
+	.author-photo img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		height: auto;
+		object-fit: cover;
+		object-position: top center;
+	}
+	h1 {
+		margin: 0 0 0.75rem;
+		line-height: 1.2;
+	}
+	.lead {
+		font-size: 1.1rem;
+		line-height: 1.65;
+		color: var(--text-muted, #9ca3af);
+		margin: 0;
+	}
+
+	@media (max-width: 640px) {
+		.about-head.has-photo {
+			grid-template-columns: 1fr;
+		}
+		.author-photo {
+			max-width: 200px;
+		}
+	}
+</style>

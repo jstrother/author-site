@@ -1,3 +1,5 @@
+import { sagaMetadata } from './works.ts';
+
 export interface SiteConfig {
 	authorName: string;
 	siteTitle: string;
@@ -7,6 +9,7 @@ export interface SiteConfig {
 	genre: string;
 	shortBio: string;
 	standardBio: string;
+  authorPhoto?: string;
 }
 
 export function createSiteConfig(location: string): SiteConfig {
@@ -20,8 +23,8 @@ export function createSiteConfig(location: string): SiteConfig {
 		siteUrl: 'https://www.jimstrother.com',
 		location,
 		genre,
-		shortBio: `${authorName} is a ${location}-based science fiction author writing a multi-arc saga exploring survival, memory, and rebuilding across fractured worlds.`,
-		standardBio: `${authorName} is a science fiction writer based in ${location}. Drawing on a background in history, he writes character-driven speculative fiction focused on resilience, institutional grit, and the human cost of frontier survival. He is currently drafting the opening novel in his debut science fiction saga.`
+		shortBio: `${authorName} is a ${location}-based science fiction author writing ${sagaMetadata.title}—a multi-arc saga exploring friendship and betrayal, helplessness and hope.`,
+		standardBio: `${authorName} is a science fiction writer based in ${location}. Drawing on a background in history, he writes character-driven speculative fiction focused on friendship and betrayal, helplessness and hope. He is currently drafting the opening novel in his debut science fiction saga, ${sagaMetadata.title}.`
 	};
 }
 
