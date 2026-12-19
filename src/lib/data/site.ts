@@ -10,6 +10,8 @@ export interface SiteConfig {
 	shortBio: string;
 	standardBio: string;
   authorPhoto?: string;
+  substackUrl?: string;
+  blueSkyUrl?: string;
 }
 
 export function createSiteConfig(location: string): SiteConfig {

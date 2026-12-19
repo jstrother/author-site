@@ -3,6 +3,8 @@
 	--color-bg: #0c0f14;
 	--color-surface: #141923;
 	--color-surface-elevated: #1c2331;
+	--color-surface-button: var(--color-surface);
+	--color-surface-button-hover: var(--color-surface-elevated);
 	--color-border: rgba(230, 235, 245, 0.11);
 	--color-border-strong: rgba(229, 169, 60, 0.35);
 
@@ -46,9 +48,9 @@ html {
 body {
 	margin: 0;
 	min-height: 100dvh;
-	background:
-		radial-gradient(ellipse 80% 45% at 50% -10%, rgba(229, 169, 60, 0.08), transparent 70%),
-		var(--color-bg);
+	background: transparent;
+	color: var(--color-text);
+	font-family: var(--font-sans);
 }
 
 a {
@@ -81,6 +83,40 @@ a:focus-visible {
 	font-family: var(--font-serif);
 	font-size: 1.0625rem;
 	line-height: 1.78;
+}
+
+:is(a, button)[data-variant='clear'],
+:is(a, button)[data-variant='ghost'],
+:is(a, button).is-clear,
+:is(a, button).btn-clear,
+:is(a, button).btn-ghost,
+:is(a, button).btn-secondary {
+	position: relative;
+	isolation: isolate;
+	background-color: var(--color-surface-button);
+	border: 1px solid var(--color-border);
+	color: var(--color-text);
+	font-family: var(--font-sans);
+}
+
+:is(a, button)[data-variant='clear']:visited,
+:is(a, button)[data-variant='ghost']:visited,
+:is(a, button).is-clear:visited,
+:is(a, button).btn-clear:visited,
+:is(a, button).btn-ghost:visited,
+:is(a, button).btn-secondary:visited {
+	color: var(--color-text);
+}
+
+:is(a, button)[data-variant='clear']:hover,
+:is(a, button)[data-variant='ghost']:hover,
+:is(a, button).is-clear:hover,
+:is(a, button).btn-clear:hover,
+:is(a, button).btn-ghost:hover,
+:is(a, button).btn-secondary:hover {
+	background-color: var(--color-surface-button-hover);
+	border-color: var(--color-border-strong);
+	color: var(--color-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

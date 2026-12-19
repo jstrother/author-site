@@ -19,7 +19,13 @@
 	<p class="lead">{sagaMetadata.elevatorPitch}</p>
 	<div class="actions">
 		<a class="btn primary" href={resolve('/books')}>Explore the Saga</a>
-		<a class="btn secondary" href={resolve('/logbook')}>Read the logbook</a>
+		<a
+			class="btn btn-secondary"
+			data-variant="clear"
+			href={resolve('/logbook')}
+		>
+			Read the logbook
+		</a>
 	</div>
 </section>
 
@@ -113,14 +119,11 @@
 		font-weight: 600;
 		text-decoration: none;
 		font-size: 0.95rem;
+		border: 1px solid transparent;
 	}
 	.btn.primary {
 		background: var(--accent, #f59e0b);
 		color: #0f1115;
-	}
-	.btn.secondary {
-		border: 1px solid var(--border, #262b36);
-		color: var(--text, #f3f4f6);
 	}
 	.panel {
 		margin: 2.5rem 0;
