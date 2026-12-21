@@ -88,3 +88,38 @@ export function getPostBySlug(slug: string): PostDetail | null {
 		component: mod.default
 	};
 }
+
+export function tagToSlug(tag: string): string {
+	return tag
+		.trim()
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-+|-+$/g, '');
+}
+
+export function getAllTags(): { label: string; slug: string; count: number }[] {
+	const counts = new Map<string, { label: string; slug: string; count: number }>();
+
+	for (const post of getAllPosts()) {
+		for (const tag of post.tags ?? []) {
+			const slug = tagToSlug(tag);
+			if (!slug) continue;
+			const existing = counts.get(slug);
+			if (existing) {
+				existing.count += 1;
+			} else {
+				counts.set(slug, { label: tag, slug, count: 1 });
+			}
+		}
+	}
+
+	return [...counts.values()].sort((a, b) => a.label.localeCompare(b.label));
+}
+
+export type Post = ReturnType<typeof getAllPosts>[number];
+
+export function getPostsByTagSlug(slug: string): Post[] {
+	return getAllPosts().filter((post) =>
+		(post.tags ?? []).some((tag) => tagToSlug(tag) === slug)
+	);
+}

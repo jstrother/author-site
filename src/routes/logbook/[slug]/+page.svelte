@@ -1,93 +1,161 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { site } from '#lib/data/site.ts';
+	import { tagToSlug } from '#lib/utils/posts.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
-	const PostContent = $derived(data.post.component);
+  const PostContent = $derived(data.post.component);
 </script>
 
 <svelte:head>
-	<title>{data.post.title} — Jim Strother</title>
-	<meta name="description" content={data.post.summary} />
+	<title>{data.post.title} — Logbook — {site.siteTitle}</title>
+	{#if data.post.summary}
+		<meta name="description" content={data.post.summary} />
+	{/if}
 </svelte:head>
 
 <article class="post">
-	<a class="back-link" href={resolve('/logbook')}>← Back to all dispatches</a>
-
-	<header class="post-header">
+	<header class="post-head">
+		<a class="back-link" href={resolve('/logbook')}>
+			&larr; All Logbook dispatches
+		</a>
 		<div class="post-meta">
 			<time datetime={data.post.date}>{data.post.date}</time>
-			<span>·</span>
-			<span>{data.post.readingTimeMinutes} min read</span>
 		</div>
 		<h1>{data.post.title}</h1>
-		<p class="summary">{data.post.summary}</p>
+		{#if data.post.summary}
+			<p class="lead">{data.post.summary}</p>
+		{/if}
 	</header>
 
 	<div class="prose">
 		<PostContent />
 	</div>
 
-	{#if data.post.tags && data.post.tags.length > 0}
-		<footer class="post-footer">
-			{#each data.post.tags as tag (tag)}
-				<span class="tag">#{tag}</span>
-			{/each}
-		</footer>
-	{/if}
+	<footer class="post-footer">
+		{#if data.post.tags?.length}
+			<ul class="tag-list" aria-label="Post tags">
+				{#each data.post.tags as tag (tag)}
+					<li>
+						<a
+							class="tag-pill"
+							href={resolve('/logbook/tags/[tag]', { tag: tagToSlug(tag) })}
+						>
+							{tag}
+						</a>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+
+		<a class="back-link" href={resolve('/logbook')}>
+			&larr; Back to Logbook
+		</a>
+	</footer>
 </article>
 
 <style>
 	.post {
-		max-width: 68ch;
-		margin: 0 auto;
-		padding: 1rem 0 3rem;
+		padding-block: 1rem 4rem;
+		max-width: 66ch;
+		margin-inline: auto;
 	}
+
+	.post-head {
+		margin-bottom: 2.5rem;
+	}
+
 	.back-link {
 		display: inline-block;
-		color: var(--accent, #f59e0b);
-		text-decoration: none;
-		font-size: 0.9rem;
-		margin-bottom: 1.5rem;
+		margin-bottom: 1rem;
+		font-size: 0.92rem;
+		color: var(--color-text-muted);
 	}
-	.post-header {
-		padding-bottom: 1.5rem;
-		border-bottom: 1px solid var(--border, #262b36);
-		margin-bottom: 2rem;
+
+	.back-link:hover,
+	.back-link:focus-visible {
+		color: var(--color-accent-hover);
 	}
+
 	.post-meta {
-		font-size: 0.875rem;
-		color: var(--text-muted, #9ca3af);
-	}
-	h1 {
-		margin: 0.5rem 0 0.75rem;
-		line-height: 1.2;
-	}
-	.summary {
-		font-size: 1.1rem;
-		color: var(--text-muted, #9ca3af);
-		line-height: 1.6;
-		margin: 0;
-	}
-	.prose :global(h2) {
-		margin-top: 2rem;
-	}
-	.prose :global(p),
-	.prose :global(li) {
-		line-height: 1.75;
-	}
-	.prose :global(a) {
-		color: var(--accent, #f59e0b);
-	}
-	.post-footer {
 		display: flex;
-		gap: 0.65rem;
-		margin-top: 2.5rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--border, #262b36);
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		margin-bottom: 0.5rem;
+		font-size: 0.88rem;
+		color: var(--color-text-muted);
 	}
-	.tag {
-		font-size: 0.85rem;
-		color: var(--accent, #f59e0b);
+
+	h1 {
+		margin: 0 0 0.75rem;
+		font-size: clamp(1.9rem, 4vw, 2.6rem);
+		line-height: 1.15;
+	}
+
+	.lead {
+		margin: 0;
+		color: var(--color-text-muted);
+	}
+
+	.prose {
+		margin-bottom: 3rem;
+    text-align: left;
+	}
+
+	.post-footer {
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-border);
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.post-footer .back-link {
+		margin-bottom: 0;
+		align-self: flex-start;
+	}
+
+	.tag-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.tag-pill {
+		position: relative;
+		isolation: isolate;
+		display: inline-block;
+		padding: 0.25rem 0.7rem;
+		border-radius: 999px;
+		background-color: var(--color-surface-button);
+		border: 1px solid var(--color-border);
+		color: var(--color-text-muted);
+		font-size: 0.82rem;
+		line-height: 1.4;
+		transition:
+			border-color var(--transition-fast),
+			color var(--transition-fast),
+			background-color var(--transition-fast);
+	}
+
+	.tag-pill:hover,
+	.tag-pill:focus-visible {
+		background-color: var(--color-surface-button-hover);
+		border-color: var(--color-border-strong);
+		color: var(--color-text);
+	}
+
+	@media (max-width: 47.99rem) {
+		.tag-list {
+			justify-content: center;
+		}
+
+		.post-footer .back-link {
+			align-self: center;
+		}
 	}
 </style>
