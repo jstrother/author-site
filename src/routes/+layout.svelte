@@ -10,6 +10,12 @@
 
 <svelte:head>
 	<meta name="author" content={site.authorName} />
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    title={site.siteTitle}
+    href="/rss.xml"
+  />
 </svelte:head>
 
 <div class="site-shell">

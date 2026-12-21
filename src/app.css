@@ -143,6 +143,20 @@ a:focus-visible {
 	color: var(--color-text);
 }
 
+@media (max-width: 47.99rem) {
+	.site-main {
+		text-align: center;
+	}
+
+	.site-main :is(.lead, .prose, .panel p, .post-list p) {
+		margin-inline: auto;
+	}
+
+	.site-main :is(.actions, .panel-header, .section-head, .post-meta, .progress-labels) {
+		justify-content: center;
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

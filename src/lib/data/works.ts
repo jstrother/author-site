@@ -27,7 +27,7 @@ export const sagaMetadata = {
 	title: 'A Tale of Two Worlds',
 	tagline: 'From the long dark toward a hard-won dawn.',
 	elevatorPitch:
-		'A multi-arc science fiction saga exploring themes of friendship and betrayal, helplessness and hope.'
+		'A multi-generational science fiction saga exploring themes of friendship and betrayal, helplessness and hope.'
 };
 
 export const works: SagaWork[] = [
@@ -36,12 +36,12 @@ export const works: SagaWork[] = [
 		title: 'Reprisal (Working Title)',
 		seriesOrder: `The Fourth Tale · Humanity's Gambit · Book 1`,
 		format: 'Novel',
-		status: 'Drafting',
+		status: 'Outlining',
 		progress: 15,
 		logline: `What would you do if your family's name was ruined?`,
 		synopsis:
 			`After her father's wrongful execution for treason, Salya Wren launches a raid on humanity's enemy, the Commonwealth, in a desperate bid to restore her family's honor.`,
-		releaseNote: 'First draft underway',
+		releaseNote: 'First outline in progress',
     readyForSale: false,
     buyLinks: []
 	},
@@ -50,12 +50,12 @@ export const works: SagaWork[] = [
 		title: 'Deception (Working Title)',
 		seriesOrder: `The Fourth Tale · Humanity's Gambit · Book 2`,
 		format: 'Novel',
-		status: 'Outlining',
+		status: 'Planned',
     progress: 0,
 		logline: `Can't give out spoilers for the first book!`,
 		synopsis:
 			'Details will unlock after Book One gets released.',
-		releaseNote: 'In structural outline',
+		releaseNote: 'Planned',
     readyForSale: false,
     buyLinks: []
 	},
