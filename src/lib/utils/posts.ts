@@ -17,13 +17,21 @@ export interface PostDetail extends PostSummary {
 	component: Component;
 }
 
+export interface PostFeedItem extends PostSummary {
+	markdown: string;
+}
+
 interface MdsvexModule {
 	default: Component;
 	metadata: PostFrontmatter;
 }
 
+function stripFrontmatter(rawMarkdown: string): string {
+	return rawMarkdown.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').trim();
+}
+
 function estimateReadingTime(rawMarkdown: string): number {
-	const withoutFrontmatter = rawMarkdown.replace(/^---[\s\S]*?---/, '');
+	const withoutFrontmatter = stripFrontmatter(rawMarkdown);
 	const words = withoutFrontmatter.trim().split(/\s+/).filter(Boolean).length;
 	return Math.max(1, Math.ceil(words / 225));
 }
@@ -57,6 +65,38 @@ export function getAllPosts(): PostSummary[] {
 			tags: meta.tags ?? [],
 			published: meta.published ?? true,
 			readingTimeMinutes: estimateReadingTime(raw)
+		});
+	}
+
+	return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+}
+
+export function getAllPostsForFeed(): PostFeedItem[] {
+	const modules = import.meta.glob<MdsvexModule>('/src/posts/*.md', { eager: true });
+	const rawFiles = import.meta.glob<string>('/src/posts/*.md', {
+		eager: true,
+		query: '?raw',
+		import: 'default'
+	});
+
+	const posts: PostFeedItem[] = [];
+
+	for (const [path, mod] of Object.entries(modules)) {
+		const meta = mod.metadata;
+		if (meta?.published === false) continue;
+
+		const slug = slugFromPath(path);
+		const raw = rawFiles[path] ?? '';
+
+		posts.push({
+			slug,
+			title: meta.title,
+			date: meta.date,
+			summary: meta.summary,
+			tags: meta.tags ?? [],
+			published: meta.published ?? true,
+			readingTimeMinutes: estimateReadingTime(raw),
+			markdown: stripFrontmatter(raw)
 		});
 	}
 
