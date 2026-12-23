@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import TagList from '#lib/components/TagList.svelte';
 	import { site } from '#lib/data/site.ts';
-	import { tagToSlug } from '#lib/utils/posts.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -39,18 +39,7 @@
 
 	<footer class="post-footer">
 		{#if data.post.tags?.length}
-			<ul class="tag-list" aria-label="Post tags">
-				{#each data.post.tags as tag (tag)}
-					<li>
-						<a
-							class="tag-pill"
-							href={resolve('/logbook/tags/[tag]', { tag: tagToSlug(tag) })}
-						>
-							{tag}
-						</a>
-					</li>
-				{/each}
-			</ul>
+			<TagList tags={data.post.tags} />
 		{/if}
 
 		<a class="back-link" href={resolve('/logbook')}>
@@ -125,43 +114,8 @@
 		align-self: flex-start;
 	}
 
-	.tag-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.tag-pill {
-		position: relative;
-		isolation: isolate;
-		display: inline-block;
-		padding: 0.25rem 0.7rem;
-		border-radius: 999px;
-		background-color: var(--color-surface-button);
-		border: 1px solid var(--color-border);
-		color: var(--color-text-muted);
-		font-size: 0.82rem;
-		line-height: 1.4;
-		text-decoration: none;
-		transition:
-			border-color var(--transition-fast),
-			color var(--transition-fast),
-			background-color var(--transition-fast);
-	}
-
-	.tag-pill:hover,
-	.tag-pill:focus-visible {
-		background-color: var(--color-surface-button-hover);
-		border-color: var(--color-border-strong);
-		color: var(--color-accent-hover);
-	}
-
 	@media (max-width: 47.99rem) {
-		.post-meta,
-		.tag-list {
+		.post-meta {
 			justify-content: center;
 		}
 

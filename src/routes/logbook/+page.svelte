@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import TagList from '#lib/components/TagList.svelte';
 	import { site } from '#lib/data/site.ts';
 	import { getAllPosts } from '#lib/utils/posts.ts';
 
@@ -76,10 +77,8 @@
 					</h2>
 					<p class="summary">{post.summary}</p>
 					{#if post.tags && post.tags.length > 0}
-						<div class="tags">
-							{#each post.tags as tag (tag)}
-								<span class="tag">#{tag}</span>
-							{/each}
+						<div class="post-tags">
+							<TagList tags={post.tags} prefixHash />
 						</div>
 					{/if}
 				</article>
@@ -187,7 +186,7 @@
 	h2 a:hover,
 	h2 a:focus-visible {
 		color: var(--color-accent-hover);
-    text-decoration: underline;
+		text-decoration: underline;
 	}
 	.summary {
 		margin: 0;
@@ -195,19 +194,8 @@
 		max-width: var(--prose-width);
 		line-height: 1.65;
 	}
-	.tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem 0.65rem;
+	.post-tags {
 		margin-top: 0.85rem;
-	}
-	.tag {
-		font-size: 0.78rem;
-		color: var(--color-accent);
-		background: var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-sm);
-		padding: 0.15rem 0.5rem;
 	}
 	.empty-state {
 		padding: 2rem 1.5rem;
@@ -218,8 +206,7 @@
 
 	@media (max-width: 47.99rem) {
 		.title-row,
-		.tag-bar,
-		.tags {
+		.tag-bar {
 			justify-content: center;
 		}
 		.summary {

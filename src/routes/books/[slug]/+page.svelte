@@ -88,8 +88,8 @@
 
 	{#if typeof work.progress === 'number'}
 		<ProgressBar
-      label={featuredWork.releaseNote}
-      progress={featuredWork.progress}
+      label={work.releaseNote}
+      progress={work.progress}
       ariaLabel="Drafting Progress"
     />
 	{:else if work.releaseNote}

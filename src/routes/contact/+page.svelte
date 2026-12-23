@@ -12,7 +12,7 @@
 	<h1>Contact</h1>
 	<p class="lead">
 		To keep spam out of the inbox and protect uninterrupted writing time, I don't have
-		public contact form or publish a direct email address.
+		a public contact form or publish a direct email address.
 	</p>
 
 	<div class="cards">
@@ -38,23 +38,25 @@
 
 <style>
 	.contact {
-		max-width: 65ch;
+		max-width: var(--prose-width);
+		margin-inline: auto;
 		padding: 1.5rem 0 3rem;
 	}
 	.lead {
-		color: var(--text-muted, #9ca3af);
+		color: var(--color-text-muted);
 		line-height: 1.7;
 		margin-bottom: 2rem;
 	}
 	.cards {
 		display: grid;
 		gap: 1.25rem;
+		text-align: left;
 	}
 	.card {
 		padding: 1.5rem;
-		border: 1px solid var(--border, #262b36);
-		border-radius: 8px;
-		background: var(--surface, #161920);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
 	}
 	.card h2 {
 		margin: 0 0 0.5rem;
@@ -63,9 +65,16 @@
 	.card p {
 		margin: 0;
 		line-height: 1.7;
-		color: var(--text-muted, #9ca3af);
+		color: var(--color-text-muted);
 	}
-	a {
-		color: var(--accent, #f59e0b);
+	.contact a {
+		color: var(--color-accent);
+		text-decoration: none;
+		transition: color var(--transition-fast);
+	}
+	.contact a:hover,
+	.contact a:focus-visible {
+		color: var(--color-accent-hover);
+		text-decoration: underline;
 	}
 </style>

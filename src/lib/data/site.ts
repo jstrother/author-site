@@ -1,4 +1,5 @@
 import { sagaMetadata } from './works.ts';
+import authorPhoto from '#lib/assets/author.jpg';
 import { lowerFirst } from '#lib/utils/functions/lowerFirst.ts';
 
 export interface SiteConfig {
@@ -22,6 +23,7 @@ export function createSiteConfig(): SiteConfig {
 
 	return {
 		authorName,
+    authorPhoto,
 		siteTitle: `${authorName} — Science Fiction Author`,
 		siteDescription: 'Updates, world-building notes, and progress on the science fiction saga.',
 		siteUrl: 'https://www.jimstrother.com',

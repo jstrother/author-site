@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { site } from '#lib/data/site.ts';
-  import { sagaMetadata } from '#lib/data/works.ts';
-  import { lowerFirst } from '#lib/utils/functions/lowerFirst.ts';
+	import { sagaMetadata } from '#lib/data/works.ts';
+	import { lowerFirst } from '#lib/utils/functions/lowerFirst.ts';
 </script>
 
 <svelte:head>
@@ -38,13 +38,13 @@
 
 <style>
 	.about-page {
-		max-width: 65ch;
+		max-width: var(--prose-width);
 		margin: 0 auto;
 		padding: 1rem 0 3rem;
 	}
 	.about-head {
 		padding-bottom: 2rem;
-		border-bottom: 1px solid var(--border, #262b36);
+		border-bottom: 1px solid var(--color-border);
 		margin-bottom: 2rem;
 	}
 	.about-head.has-photo {
@@ -55,10 +55,11 @@
 	}
 	.author-photo {
 		margin: 0;
-		border: 1px solid var(--border, #262b36);
-		border-radius: 8px;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
 		overflow: hidden;
-		background: var(--surface, #161920);
+		background: var(--color-surface);
+		transition: border-color var(--transition-fast);
 	}
 	.author-photo img {
 		display: block;
@@ -68,6 +69,9 @@
 		object-fit: cover;
 		object-position: top center;
 	}
+	.about-intro {
+		text-align: left;
+	}
 	h1 {
 		margin: 0 0 0.75rem;
 		line-height: 1.2;
@@ -75,16 +79,24 @@
 	.lead {
 		font-size: 1.1rem;
 		line-height: 1.65;
-		color: var(--text-muted, #9ca3af);
+		color: var(--color-text-muted);
 		margin: 0;
 	}
+	.bio {
+		text-align: left;
+		line-height: 1.7;
+	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 47.99rem) {
 		.about-head.has-photo {
 			grid-template-columns: 1fr;
 		}
+		.about-intro {
+			text-align: center;
+		}
 		.author-photo {
 			max-width: 200px;
+			margin-inline: auto;
 		}
 	}
 </style>
