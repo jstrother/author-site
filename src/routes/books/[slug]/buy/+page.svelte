@@ -1,11 +1,19 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import CoverThumbnail from '#lib/components/CoverThumbnail.svelte';
+	import RetiredAnthologyNotice from '#lib/components/RetiredAnthologyNotice.svelte';
 	import { site } from '#lib/data/site.ts';
+	import { SAGA_CANTOS, getBuyLinks, works } from '#lib/data/works.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const work = $derived(data.work);
-	const buyLinks = $derived(work.buyLinks ?? []);
+	const canto = $derived(SAGA_CANTOS[work.canto]);
+	const buyLinks = $derived(getBuyLinks(work));
+	const isRetired = $derived(work.kind === 'standalone' && work.availableIndividually === false);
+	const collection = $derived(
+		work.collectedIn ? works.find((item) => item.slug === work.collectedIn) : undefined
+	);
 </script>
 
 <svelte:head>
@@ -20,48 +28,48 @@
 
 	<header class="buy-head" class:has-cover={Boolean(work.coverImage)}>
 		{#if work.coverImage}
-			<a
-				class="cover-thumb"
-				href={resolve('/books/[slug]/cover', { slug: work.slug })}
-				aria-label="View full-size cover art for {work.title}"
-			>
-				<img
-					src={work.coverImage}
-					alt="Cover thumbnail for {work.title}"
-					width="180"
-					height="270"
-					decoding="async"
-				/>
-				<span class="thumb-caption">Full cover →</span>
-			</a>
+			<CoverThumbnail
+				slug={work.slug}
+				title={work.title}
+				src={work.coverImage}
+				width={180}
+				height={270}
+				maxWidth="120px"
+				caption="Full cover →"
+			/>
 		{/if}
 
 		<div class="buy-summary">
 			<span class="meta">{work.seriesOrder} · {work.format}</span>
+			<p class="canto-context">{canto.label} · {canto.title}</p>
 			<h1>{work.title}</h1>
 			<p class="logline">{work.logline}</p>
 		</div>
 	</header>
 
-	<div class="options">
-		{#each buyLinks as link (link.url)}
-			<a
-				class="option-card"
-				href={link.url}
-				rel="external noopener noreferrer"
-				target="_blank"
-			>
-				<div>
-					<span class="format">{link.format}</span>
-					<h2>{link.label}</h2>
-					{#if link.note}
-						<p class="note">{link.note}</p>
-					{/if}
-				</div>
-				<span class="arrow" aria-hidden="true">→</span>
-			</a>
-		{/each}
-	</div>
+	{#if isRetired && collection}
+		<RetiredAnthologyNotice {collection} variant="panel" />
+	{:else}
+		<div class="options">
+			{#each buyLinks as link (link.url)}
+				<a
+					class="option-card"
+					href={link.url}
+					rel="external noopener noreferrer"
+					target="_blank"
+				>
+					<div>
+						<span class="format">{link.format}</span>
+						<h2>{link.label}</h2>
+						{#if link.note}
+							<p class="note">{link.note}</p>
+						{/if}
+					</div>
+					<span class="arrow" aria-hidden="true">→</span>
+				</a>
+			{/each}
+		</div>
+	{/if}
 </section>
 
 <style>
@@ -91,36 +99,16 @@
 		gap: 1.25rem;
 		align-items: start;
 	}
-	.cover-thumb {
-		display: block;
-		border: 1px solid var(--border, #262b36);
-		border-radius: 8px;
-		overflow: hidden;
-		background: var(--surface, #161920);
-		text-decoration: none;
-		transition: border-color 0.15s ease;
-	}
-	.cover-thumb:hover {
-		border-color: var(--accent, #f59e0b);
-	}
-	.cover-thumb img {
-		display: block;
-		width: 100%;
-		aspect-ratio: 2 / 3;
-		height: auto;
-		object-fit: cover;
-	}
-	.thumb-caption {
-		display: block;
-		padding: 0.4rem 0.5rem;
-		font-size: 0.72rem;
-		color: var(--accent, #f59e0b);
-		text-align: center;
-		border-top: 1px solid var(--border, #262b36);
-	}
 	.meta {
 		font-size: 0.85rem;
 		color: var(--text-muted, #9ca3af);
+	}
+	.canto-context {
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--accent, #f59e0b);
+		margin: 0.35rem 0 0;
 	}
 	h1 {
 		margin: 0.4rem 0 0.75rem;
@@ -173,9 +161,6 @@
 	@media (max-width: 640px) {
 		.buy-head.has-cover {
 			grid-template-columns: 1fr;
-		}
-		.cover-thumb {
-			max-width: 120px;
 		}
 	}
 </style>

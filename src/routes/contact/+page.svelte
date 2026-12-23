@@ -11,7 +11,7 @@
 <section class="contact">
 	<h1>Contact</h1>
 	<p class="lead">
-		To keep spam out of the inbox and protect uninterrupted drafting hours, this site doesn’t run a
+		To keep spam out of the inbox and protect uninterrupted writing time, I don't have
 		public contact form or publish a direct email address.
 	</p>
 

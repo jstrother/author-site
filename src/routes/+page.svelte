@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import ProgressBar from '#lib/components/ProgressBar.svelte';
+	import WorkStatusBadge from '#lib/components/WorkStatusBadge.svelte';
 	import { site } from '#lib/data/site.ts';
 	import { sagaMetadata, works } from '#lib/data/works.ts';
 	import { getAllPosts } from '#lib/utils/posts.ts';
@@ -32,22 +34,18 @@
 {#if featuredWork}
 	<section class="panel">
 		<div class="panel-header">
-			<span class="badge">{featuredWork.status}</span>
+			<WorkStatusBadge status={featuredWork.status} />
 			<span class="meta">{featuredWork.seriesOrder} · {featuredWork.format}</span>
 		</div>
 		<h2>{featuredWork.title}</h2>
 		<p>{featuredWork.logline}</p>
 
 		{#if typeof featuredWork.progress === 'number'}
-			<div class="progress-wrap" aria-label="Drafting progress">
-				<div class="progress-labels">
-					<span>{featuredWork.releaseNote}</span>
-					<span>{featuredWork.progress}%</span>
-				</div>
-				<div class="progress-track">
-					<div class="progress-fill" style="width: {featuredWork.progress}%"></div>
-				</div>
-			</div>
+			<ProgressBar
+        label={featuredWork.releaseNote}
+        progress={featuredWork.progress}
+        ariaLabel="Drafting Progress"
+      />
 		{/if}
 
 		<a class="text-link" href={resolve('/books')}>See full saga roadmap →</a>
@@ -86,13 +84,13 @@
 <style>
 	.hero {
 		padding: 2.5rem 0 3rem;
-		border-bottom: 1px solid var(--border, #262b36);
+		border-bottom: 1px solid var(--color-border);
 	}
 	.eyebrow {
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		font-size: 0.8rem;
-		color: var(--accent, #f59e0b);
+		color: var(--color-accent);
 		margin-bottom: 0.75rem;
 	}
 	h1 {
@@ -103,7 +101,7 @@
 	.lead {
 		font-size: 1.125rem;
 		line-height: 1.65;
-		color: var(--text-muted, #9ca3af);
+		color: var(--color-text-muted);
 		max-width: 60ch;
 		margin: 0 0 1.75rem;
 	}
@@ -115,22 +113,31 @@
 	.btn {
 		display: inline-block;
 		padding: 0.65rem 1.2rem;
-		border-radius: 6px;
+		border-radius: var(--radius-sm);
 		font-weight: 600;
 		text-decoration: none;
 		font-size: 0.95rem;
 		border: 1px solid transparent;
+		transition:
+			background-color var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast);
 	}
 	.btn.primary {
-		background: var(--accent, #f59e0b);
-		color: #0f1115;
+		background: var(--color-accent);
+		color: var(--color-bg);
+	}
+	.btn.primary:hover,
+	.btn.primary:focus-visible {
+		background: var(--color-accent-hover);
+		color: var(--color-bg);
 	}
 	.panel {
 		margin: 2.5rem 0;
 		padding: 1.75rem;
-		border: 1px solid var(--border, #262b36);
-		border-radius: 8px;
-		background: var(--surface, #161920);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-sm);
+		background: var(--color-surface);
 	}
 	.panel-header {
 		display: flex;
@@ -138,42 +145,14 @@
 		gap: 0.75rem;
 		margin-bottom: 0.75rem;
 	}
-	.badge {
-		font-size: 0.75rem;
-		font-weight: 600;
-		padding: 0.2rem 0.55rem;
-		border-radius: 999px;
-		background: rgba(245, 158, 11, 0.15);
-		color: var(--accent, #f59e0b);
-	}
 	.meta,
 	.post-meta,
 	.muted {
 		font-size: 0.875rem;
-		color: var(--text-muted, #9ca3af);
+		color: var(--color-text-muted);
 	}
 	.panel h2 {
 		margin: 0 0 0.5rem;
-	}
-	.progress-wrap {
-		margin: 1.25rem 0;
-	}
-	.progress-labels {
-		display: flex;
-		justify-content: space-between;
-		font-size: 0.85rem;
-		color: var(--text-muted, #9ca3af);
-		margin-bottom: 0.4rem;
-	}
-	.progress-track {
-		height: 6px;
-		border-radius: 999px;
-		background: #262b36;
-		overflow: hidden;
-	}
-	.progress-fill {
-		height: 100%;
-		background: var(--accent, #f59e0b);
 	}
 	.section-head {
 		display: flex;
@@ -190,18 +169,21 @@
 	}
 	.post-list li {
 		padding-bottom: 1.5rem;
-		border-bottom: 1px solid var(--border, #262b36);
+		border-bottom: 1px solid var(--color-border);
 	}
 	.post-list h3 {
 		margin: 0.35rem 0 0.5rem;
 	}
 	.post-list h3 a,
 	.text-link {
-		color: var(--accent, #f59e0b);
+		color: var(--color-accent);
 		text-decoration: none;
 	}
 	.post-list h3 a:hover,
-	.text-link:hover {
+	.post-list h3 a:focus-visible,
+	.text-link:hover,
+	.text-link:focus-visible {
+		color: var(--color-accent-hover);
 		text-decoration: underline;
 	}
 </style>

@@ -22,9 +22,13 @@
 		<h1>{work.title}</h1>
 	</header>
 
-	<figure class="full-cover">
-		<img src={work.coverImage} alt="Full-size cover art for {work.title}" decoding="async" />
-	</figure>
+	{#if work.coverImage}
+		<figure class="full-cover">
+			<img src={work.coverImage} alt="Full-size cover art for {work.title}" decoding="async" />
+		</figure>
+	{:else}
+		<p class="missing-cover">Cover art hasn&apos;t been revealed for this work yet.</p>
+	{/if}
 </section>
 
 <style>
@@ -35,12 +39,14 @@
 	}
 	.back-link {
 		display: inline-block;
-		color: var(--accent, #f59e0b);
+		color: var(--color-accent);
 		text-decoration: none;
 		font-size: 0.9rem;
 		margin-bottom: 1.5rem;
 	}
-	.back-link:hover {
+	.back-link:hover,
+	.back-link:focus-visible {
+		color: var(--color-accent-hover);
 		text-decoration: underline;
 	}
 	.cover-head {
@@ -48,7 +54,7 @@
 	}
 	.meta {
 		font-size: 0.85rem;
-		color: var(--text-muted, #9ca3af);
+		color: var(--color-text-muted);
 	}
 	h1 {
 		margin: 0.35rem 0 0;
@@ -57,9 +63,9 @@
 	.full-cover {
 		margin: 0;
 		padding: 1rem;
-		border: 1px solid var(--border, #262b36);
-		border-radius: 8px;
-		background: var(--surface, #161920);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
 		text-align: center;
 	}
 	.full-cover img {
@@ -68,6 +74,15 @@
 		max-height: 85vh;
 		width: auto;
 		height: auto;
-		border-radius: 4px;
+		border-radius: var(--radius-sm);
+	}
+	.missing-cover {
+		margin: 0;
+		padding: 2rem 1.5rem;
+		border: 1px dashed var(--color-border);
+		border-radius: var(--radius-md);
+		background: var(--color-surface);
+		color: var(--color-text-muted);
+		text-align: center;
 	}
 </style>

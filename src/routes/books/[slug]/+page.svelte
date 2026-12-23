@@ -1,11 +1,24 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import CoverThumbnail from '#lib/components/CoverThumbnail.svelte';
+	import ProgressBar from '#lib/components/ProgressBar.svelte';
+	import RetiredAnthologyNotice from '#lib/components/RetiredAnthologyNotice.svelte';
+	import WorkStatusBadge from '#lib/components/WorkStatusBadge.svelte';
 	import { site } from '#lib/data/site.ts';
+	import { SAGA_CANTOS, getBuyLinks, works } from '#lib/data/works.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const work = $derived(data.work);
-	const canBuy = $derived(Boolean(work.readyForSale && work.buyLinks && work.buyLinks.length > 0));
+	const canto = $derived(SAGA_CANTOS[work.canto]);
+	const canBuy = $derived(getBuyLinks(work).length > 0);
+	const isRetired = $derived(work.kind === 'standalone' && work.availableIndividually === false);
+	const collection = $derived(
+		work.collectedIn ? works.find((item) => item.slug === work.collectedIn) : undefined
+	);
+	const collectedStories = $derived(
+		work.kind === 'collection' ? works.filter((item) => item.collectedIn === work.slug) : []
+	);
 </script>
 
 <svelte:head>
@@ -18,31 +31,31 @@
 
 	<header class="book-head" class:has-cover={Boolean(work.coverImage)}>
 		{#if work.coverImage}
-			<a
-				class="cover-thumb"
-				href={resolve('/books/[slug]/cover', { slug: work.slug })}
-				aria-label="View full-size cover art for {work.title}"
-			>
-				<img
-					src={work.coverImage}
-					alt="Cover thumbnail for {work.title}"
-					width="240"
-					height="360"
-					decoding="async"
-				/>
-				<span class="thumb-caption">View full cover →</span>
-			</a>
+			<CoverThumbnail
+				slug={work.slug}
+				title={work.title}
+				src={work.coverImage}
+				width={240}
+				height={360}
+				maxWidth="140px"
+				caption="View full cover →"
+			/>
 		{/if}
 
 		<div class="book-summary">
 			<div class="meta-row">
 				<span class="order">{work.seriesOrder} · {work.format}</span>
-				<span class="status status-{work.status.toLowerCase()}">{work.status}</span>
+				<WorkStatusBadge status={work.status} />
 			</div>
+			<p class="canto-context">{canto.label} · {canto.title}</p>
 			<h1>{work.title}</h1>
 			<p class="logline">{work.logline}</p>
 
-			{#if canBuy}
+			{#if isRetired && collection}
+				<div class="buy-action">
+					<RetiredAnthologyNotice {collection} variant="inline" />
+				</div>
+			{:else if canBuy}
 				<div class="buy-action">
 					<a class="btn primary" href={resolve('/books/[slug]/buy', { slug: work.slug })}>
 						Buy Now →
@@ -53,20 +66,32 @@
 	</header>
 
 	<section class="synopsis">
-		<h2>About the Book</h2>
+		<h2>About the {work.kind === 'collection' ? 'Collection' : 'Book'}</h2>
 		<p>{work.synopsis}</p>
 	</section>
 
-	{#if typeof work.progress === 'number'}
-		<section class="progress-panel">
-			<div class="progress-labels">
-				<span>{work.releaseNote}</span>
-				<span>{work.progress}%</span>
-			</div>
-			<div class="progress-track">
-				<div class="progress-fill" style="width: {work.progress}%"></div>
-			</div>
+	{#if collectedStories.length > 0}
+		<section class="contents-panel">
+			<h2>Included Stories</h2>
+			<ul class="contents-list">
+				{#each collectedStories as story (story.slug)}
+					<li>
+						<a href={resolve('/books/[slug]', { slug: story.slug })}>{story.title}</a>
+						<span class="story-meta">
+							{story.placement ?? 'Interlude'} · {story.format}
+						</span>
+					</li>
+				{/each}
+			</ul>
 		</section>
+	{/if}
+
+	{#if typeof work.progress === 'number'}
+		<ProgressBar
+      label={featuredWork.releaseNote}
+      progress={featuredWork.progress}
+      ariaLabel="Drafting Progress"
+    />
 	{:else if work.releaseNote}
 		<p class="release-note">{work.releaseNote}</p>
 	{/if}
@@ -99,55 +124,22 @@
 		gap: 1.5rem;
 		align-items: start;
 	}
-	.cover-thumb {
-		display: block;
-		border: 1px solid var(--border, #262b36);
-		border-radius: 8px;
-		overflow: hidden;
-		background: var(--surface, #161920);
-		text-decoration: none;
-		transition: border-color 0.15s ease;
-	}
-	.cover-thumb:hover {
-		border-color: var(--accent, #f59e0b);
-	}
-	.cover-thumb img {
-		display: block;
-		width: 100%;
-		aspect-ratio: 2 / 3;
-		height: auto;
-		object-fit: cover;
-	}
-	.thumb-caption {
-		display: block;
-		padding: 0.45rem 0.6rem;
-		font-size: 0.75rem;
-		color: var(--accent, #f59e0b);
-		text-align: center;
-		border-top: 1px solid var(--border, #262b36);
-	}
 	.meta-row {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-		margin-bottom: 0.75rem;
+		margin-bottom: 0.4rem;
 	}
 	.order {
 		font-size: 0.85rem;
 		color: var(--text-muted, #9ca3af);
 	}
-	.status {
-		font-size: 0.75rem;
-		font-weight: 600;
-		padding: 0.2rem 0.6rem;
-		border-radius: 999px;
-		background: #262b36;
-		color: var(--text, #f3f4f6);
-	}
-	.status-drafting,
-	.status-published {
-		background: rgba(245, 158, 11, 0.15);
+	.canto-context {
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
 		color: var(--accent, #f59e0b);
+		margin: 0 0 0.6rem;
 	}
 	h1 {
 		margin: 0 0 0.75rem;
@@ -172,7 +164,8 @@
 		text-decoration: none;
 		font-size: 0.95rem;
 	}
-	.synopsis h2 {
+	.synopsis h2,
+	.contents-panel h2 {
 		font-size: 1.15rem;
 		margin: 0 0 0.75rem;
 	}
@@ -181,28 +174,44 @@
 		color: var(--text-muted, #9ca3af);
 		margin: 0 0 2rem;
 	}
-	.progress-panel {
+	.contents-panel {
 		padding: 1.25rem 1.5rem;
 		border: 1px solid var(--border, #262b36);
 		border-radius: 8px;
 		background: var(--surface, #161920);
+		margin-bottom: 2rem;
 	}
-	.progress-labels {
+	.contents-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.75rem;
+	}
+	.contents-list li {
 		display: flex;
 		justify-content: space-between;
-		font-size: 0.875rem;
+		align-items: baseline;
+		gap: 1rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--border, #262b36);
+	}
+	.contents-list li:last-child {
+		padding-bottom: 0;
+		border-bottom: none;
+	}
+	.contents-list a {
+		color: var(--text, #f3f4f6);
+		text-decoration: none;
+		font-weight: 500;
+	}
+	.contents-list a:hover {
+		color: var(--accent, #f59e0b);
+	}
+	.story-meta {
+		font-size: 0.8rem;
 		color: var(--text-muted, #9ca3af);
-		margin-bottom: 0.5rem;
-	}
-	.progress-track {
-		height: 6px;
-		border-radius: 999px;
-		background: #262b36;
-		overflow: hidden;
-	}
-	.progress-fill {
-		height: 100%;
-		background: var(--accent, #f59e0b);
+		white-space: nowrap;
 	}
 	.release-note {
 		font-size: 0.9rem;
@@ -212,9 +221,6 @@
 	@media (max-width: 640px) {
 		.book-head.has-cover {
 			grid-template-columns: 1fr;
-		}
-		.cover-thumb {
-			max-width: 140px;
 		}
 	}
 </style>

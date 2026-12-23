@@ -1,4 +1,5 @@
 import { sagaMetadata } from './works.ts';
+import { lowerFirst } from '#lib/utils/functions/lowerFirst.ts';
 
 export interface SiteConfig {
 	authorName: string;
@@ -14,9 +15,10 @@ export interface SiteConfig {
   blueSkyUrl?: string;
 }
 
-export function createSiteConfig(location: string): SiteConfig {
+export function createSiteConfig(): SiteConfig {
 	const authorName = 'Jim Strother';
 	const genre = 'Science Fiction';
+  const location = 'Minnesota';
 
 	return {
 		authorName,
@@ -25,9 +27,9 @@ export function createSiteConfig(location: string): SiteConfig {
 		siteUrl: 'https://www.jimstrother.com',
 		location,
 		genre,
-		shortBio: `${authorName} is a ${location}-based science fiction author writing ${sagaMetadata.title}—a multi-arc saga exploring friendship and betrayal, helplessness and hope.`,
-		standardBio: `${authorName} is a science fiction writer based in ${location}. Drawing on a background in history, he writes character-driven speculative fiction focused on friendship and betrayal, helplessness and hope. He is currently drafting the opening novel in his debut science fiction saga, ${sagaMetadata.title}.`
+		shortBio: `${authorName} is a ${location}-based science fiction author writing ${sagaMetadata.title}—${lowerFirst(sagaMetadata.elevatorPitch)}.`,
+		standardBio: `${authorName} is a science fiction writer based in ${location}. Drawing on a background in history, he writes character-driven speculative fiction focused on ${sagaMetadata.themes}. He is currently drafting the opening novel in his debut science fiction saga, ${sagaMetadata.title}.`
 	};
 }
 
-export const site = createSiteConfig('Minnesota');
+export const site = createSiteConfig();

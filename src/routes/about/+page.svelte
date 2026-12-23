@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { site } from '#lib/data/site.ts';
   import { sagaMetadata } from '#lib/data/works.ts';
+  import { lowerFirst } from '#lib/utils/functions/lowerFirst.ts';
 </script>
 
 <svelte:head>
@@ -25,8 +26,7 @@
 		<div class="about-intro">
 			<h1>About {site.authorName}</h1>
 			<p class="lead">
-				Science fiction author writing <em>{sagaMetadata.title}</em>—a multi-arc saga exploring
-				friendship and betrayal, helplessness and hope.
+				Science fiction author writing <em>{sagaMetadata.title}</em>—{lowerFirst(sagaMetadata.elevatorPitch)}.
 			</p>
 		</div>
 	</header>

@@ -1,7 +1,16 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import ProgressBar from '#lib/components/ProgressBar.svelte';
+	import WorkStatusBadge from '#lib/components/WorkStatusBadge.svelte';
 	import { site } from '#lib/data/site.ts';
-	import { sagaMetadata, works } from '#lib/data/works.ts';
+	import { SAGA_CANTOS, SAGA_CANTO_ORDER, sagaMetadata, works } from '#lib/data/works.ts';
+	import { isVisibleOnRoadmap } from '#lib/utils/functions/isVisibleOnRoadmap.ts';
+	import { sortWorks } from '#lib/utils/functions/sortWorks.ts';
+
+	const cantoGroups = SAGA_CANTO_ORDER.map((cantoId) => ({
+		meta: SAGA_CANTOS[cantoId],
+		items: sortWorks(works.filter((work) => work.canto === cantoId && isVisibleOnRoadmap(work)))
+	})).filter((group) => group.items.length > 0);
 </script>
 
 <svelte:head>
@@ -14,37 +23,48 @@
 	<p class="lead">{sagaMetadata.elevatorPitch}</p>
 </header>
 
-<div class="works-grid">
-	{#each works as work (work.slug)}
-		<article class="work-card">
-			<div class="card-top">
-				<span class="order">{work.seriesOrder} · {work.format}</span>
-				<span class="status status-{work.status.toLowerCase()}">{work.status}</span>
+<div class="cantos-stack">
+	{#each cantoGroups as group (group.meta.id)}
+		<section class="canto-section" aria-labelledby="heading-{group.meta.id}">
+			<header class="canto-head">
+				<span class="canto-label">
+					{group.meta.label} · Verses {group.meta.verses[0]}–{group.meta.verses[2]}
+				</span>
+				<h2 id="heading-{group.meta.id}">{group.meta.title}</h2>
+			</header>
+
+			<div class="works-grid">
+				{#each group.items as work (work.slug)}
+					<article class="work-card" class:is-collection={work.kind === 'collection'}>
+						<div class="card-top">
+							<span class="order">{work.seriesOrder} · {work.format}</span>
+							<WorkStatusBadge status={work.status} />
+						</div>
+
+						<h3>
+							<a href={resolve('/books/[slug]', { slug: work.slug })}>{work.title}</a>
+						</h3>
+						<p class="logline">{work.logline}</p>
+
+						{#if typeof work.progress === 'number'}
+							<ProgressBar
+                label={featuredWork.releaseNote}
+                progress={featuredWork.progress}
+                ariaLabel="Drafting Progress"
+              />
+						{:else}
+							<p class="release-note">{work.releaseNote}</p>
+						{/if}
+
+						{#if typeof work.progress === 'number' && work.progress > 0}
+							<a class="details-link" href={resolve('/books/[slug]', { slug: work.slug })}>
+								View Details →
+							</a>
+						{/if}
+					</article>
+				{/each}
 			</div>
-
-			<h2>
-				<a href={resolve('/books/[slug]', { slug: work.slug })}>{work.title}</a>
-			</h2>
-			<p class="logline">{work.logline}</p>
-
-			{#if typeof work.progress === 'number'}
-				<div class="progress-wrap">
-					<div class="progress-labels">
-						<span>{work.releaseNote}</span>
-						<span>{work.progress}%</span>
-					</div>
-					<div class="progress-track">
-						<div class="progress-fill" style="width: {work.progress}%"></div>
-					</div>
-				</div>
-			{:else}
-				<p class="release-note">{work.releaseNote}</p>
-			{/if}
-
-			<a class="details-link" href={resolve('/books/[slug]', { slug: work.slug })}>
-				View Details →
-			</a>
-		</article>
+		</section>
 	{/each}
 </div>
 
@@ -52,12 +72,34 @@
 	.page-head {
 		padding: 1.5rem 0 2rem;
 		border-bottom: 1px solid var(--border, #262b36);
-		margin-bottom: 2rem;
+		margin-bottom: 2.5rem;
 	}
 	.lead {
 		color: var(--text-muted, #9ca3af);
 		max-width: 62ch;
 		line-height: 1.65;
+	}
+	.cantos-stack {
+		display: grid;
+		gap: 3rem;
+	}
+	.canto-head {
+		margin-bottom: 1.25rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--border, #262b36);
+	}
+	.canto-label {
+		display: block;
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--accent, #f59e0b);
+		margin-bottom: 0.25rem;
+	}
+	.canto-head h2 {
+		margin: 0;
+		font-size: 1.5rem;
+		color: var(--text, #f3f4f6);
 	}
 	.works-grid {
 		display: grid;
@@ -68,6 +110,10 @@
 		border: 1px solid var(--border, #262b36);
 		border-radius: 8px;
 		background: var(--surface, #161920);
+	}
+	.work-card.is-collection {
+		border-style: dashed;
+		background: rgba(22, 25, 32, 0.7);
 	}
 	.card-top {
 		display: flex;
@@ -80,27 +126,15 @@
 		font-size: 0.85rem;
 		color: var(--text-muted, #9ca3af);
 	}
-	.status {
-		font-size: 0.75rem;
-		font-weight: 600;
-		padding: 0.2rem 0.6rem;
-		border-radius: 999px;
-		background: #262b36;
-		color: var(--text, #f3f4f6);
-	}
-	.status-drafting,
-	.status-published {
-		background: rgba(245, 158, 11, 0.15);
-		color: var(--accent, #f59e0b);
-	}
-	h2 {
+	h3 {
 		margin: 0 0 0.5rem;
+		font-size: 1.25rem;
 	}
-	h2 a {
+	h3 a {
 		color: var(--text, #f3f4f6);
 		text-decoration: none;
 	}
-	h2 a:hover {
+	h3 a:hover {
 		color: var(--accent, #f59e0b);
 	}
 	.logline {
@@ -112,26 +146,6 @@
 		font-size: 0.875rem;
 		color: var(--accent, #f59e0b);
 		margin: 0 0 1rem;
-	}
-	.progress-wrap {
-		margin-bottom: 1.25rem;
-	}
-	.progress-labels {
-		display: flex;
-		justify-content: space-between;
-		font-size: 0.85rem;
-		color: var(--text-muted, #9ca3af);
-		margin-bottom: 0.4rem;
-	}
-	.progress-track {
-		height: 6px;
-		border-radius: 999px;
-		background: #262b36;
-		overflow: hidden;
-	}
-	.progress-fill {
-		height: 100%;
-		background: var(--accent, #f59e0b);
 	}
 	.details-link {
 		color: var(--accent, #f59e0b);
