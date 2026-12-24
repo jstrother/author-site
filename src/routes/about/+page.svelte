@@ -56,7 +56,7 @@
 	.author-photo {
 		margin: 0;
 		border: 1px solid var(--color-border);
-		border-radius: var(--radius-md);
+		border-radius: var(--radius-xl);
 		overflow: hidden;
 		background: var(--color-surface);
 		transition: border-color var(--transition-fast);
@@ -66,6 +66,7 @@
 		width: 100%;
 		aspect-ratio: 4 / 5;
 		height: auto;
+		border-radius: calc(var(--radius-lg) - 1px);
 		object-fit: cover;
 		object-position: top center;
 	}
