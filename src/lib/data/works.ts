@@ -159,7 +159,7 @@ const themes = 'themes of betrayal and redemption';
 
 export const sagaMetadata = {
 	title: 'Refrains of Dust and Stars',
-	tagline: 'From the long dark toward a hard-won dawn.',
+	tagline: 'Through the long dark toward a hard-won dawn.',
 	themes,
 	elevatorPitch: `A multi-generational saga exploring ${themes}. Even in the darkest moment, there's still a spark of hope`
 };
