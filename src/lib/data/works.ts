@@ -161,7 +161,7 @@ export const sagaMetadata = {
 	title: 'Refrains of Dust and Stars',
 	tagline: 'Through the long dark toward a hard-won dawn.',
 	themes,
-	elevatorPitch: `A multi-generational saga exploring ${themes}. Even in the darkest moment, there's still a spark of hope`
+	elevatorPitch: `A multi-generational saga exploring ${themes}. Even in the darkest moment, there's still a spark of hope.`
 };
 
 const reprisalBase = {

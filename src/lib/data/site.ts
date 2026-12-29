@@ -24,8 +24,8 @@ export function createSiteConfig(): SiteConfig {
 	return {
 		authorName,
     authorPhoto,
-		siteTitle: `${authorName} — Science Fiction Author`,
-		siteDescription: 'Updates, world-building notes, and progress on the science fiction saga.',
+		siteTitle: `${authorName} — ${sagaMetadata.title}`,
+		siteDescription: `Updates, world-building notes, and progress on ${sagaMetadata.title}.`,
 		siteUrl: 'https://www.jimstrother.com',
 		location,
 		genre,
