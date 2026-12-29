@@ -6,6 +6,50 @@
 
 	let { data }: PageProps = $props();
 	const PostContent = $derived(data.post.component);
+
+	let proseEl = $state<HTMLDivElement | null>(null);
+	let progress = $state(0);
+
+	$effect(() => {
+		// Re-evaluate when switching between logbook posts
+		void data.post.slug;
+
+		let frame = 0;
+
+		const update = () => {
+			frame = 0;
+			if (!proseEl) {
+				progress = 0;
+				return;
+			}
+
+			const rect = proseEl.getBoundingClientRect();
+			const viewportHeight = window.innerHeight;
+			const totalScrollable = rect.height - viewportHeight;
+
+			if (totalScrollable <= 0) {
+				progress = rect.top <= 0 ? 1 : 0;
+				return;
+			}
+
+			const raw = -rect.top / totalScrollable;
+			progress = Math.min(1, Math.max(0, raw));
+		};
+
+		const onScroll = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+
+		update();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+
+		return () => {
+			if (frame) cancelAnimationFrame(frame);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+		};
+	});
 </script>
 
 <svelte:head>
@@ -14,6 +58,10 @@
 		<meta name="description" content={data.post.summary} />
 	{/if}
 </svelte:head>
+
+<div class="reading-progress" aria-hidden="true">
+	<div class="reading-progress-fill" style:transform={`scaleX(${progress})`}></div>
+</div>
 
 <article class="post">
 	<header class="post-head">
@@ -33,7 +81,7 @@
 		{/if}
 	</header>
 
-	<div class="prose">
+	<div class="prose" bind:this={proseEl}>
 		<PostContent />
 	</div>
 
@@ -49,6 +97,24 @@
 </article>
 
 <style>
+	.reading-progress {
+		position: sticky;
+		top: var(--header-height, 4.5rem);
+		z-index: 9;
+		height: 3px;
+		width: 100%;
+		background: transparent;
+		pointer-events: none;
+	}
+
+	.reading-progress-fill {
+		height: 100%;
+		width: 100%;
+		transform-origin: left center;
+		background: var(--color-accent, #f59e0b);
+		will-change: transform;
+	}
+
 	.post {
 		padding-block: 1rem 4rem;
 		max-width: var(--prose-width);
@@ -121,6 +187,12 @@
 
 		.post-footer .back-link {
 			align-self: center;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.reading-progress {
+			display: none;
 		}
 	}
 </style>

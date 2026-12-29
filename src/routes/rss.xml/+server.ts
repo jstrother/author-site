@@ -49,14 +49,14 @@ export function GET() {
 	const xml = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>${escapeXml(site.authorName)} — Sci-Fi Saga &amp; Field Notes</title>
+		<title>${escapeXml(site.siteTitle)}</title>
 		<link>${normalizedSiteUrl}</link>
 		<description>${escapeXml(site.siteDescription)}</description>
 		<language>en-us</language>
 		<atom:link href="${normalizedSiteUrl}/rss.xml" rel="self" type="application/rss+xml" />
 		<image>
 			<url>${normalizedSiteUrl}/rss-icon.png</url>
-			<title>${escapeXml(site.authorName)} — Sci-Fi Saga &amp; Field Notes</title>
+			<title>${escapeXml(site.siteTitle)}</title>
 			<link>${normalizedSiteUrl}</link>
 		</image>
 		${itemsXml}
