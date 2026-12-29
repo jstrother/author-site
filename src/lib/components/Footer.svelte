@@ -12,12 +12,12 @@
 		<ul class="footer-links">
 			<li><a href={resolve('/rss.xml')}>RSS</a></li>
 			<li>
-				<a href="https://substack.com" rel="external me noopener noreferrer" target="_blank">
+				<a href="https://substack.com/@jimstrother" rel="external me noopener noreferrer" target="_blank">
 					Substack
 				</a>
 			</li>
 			<li>
-				<a href="https://bsky.app" rel="external me noopener noreferrer" target="_blank">
+				<a href="https://bsky.app/profile/jimstrother.bsky.social" rel="external me noopener noreferrer" target="_blank">
 					Blue Sky
 				</a>
 			</li>
