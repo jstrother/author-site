@@ -62,8 +62,11 @@
 <header class="site-header">
 	<div class="header-inner">
 		<a href={resolve('/')} class="brand">
-			<span class="brand-name">{site.authorName}</span>
-			<span class="brand-tag">{sagaMetadata.title}</span>
+			<img src="/favicon.svg" alt="" aria-hidden="true" class="brand-logo" width="38" height="38" />
+			<span class="brand-text">
+				<span class="brand-name">{site.authorName}</span>
+				<span class="brand-tag">{sagaMetadata.title}</span>
+			</span>
 		</a>
 
 		<nav aria-label="Primary navigation" class="nav-desktop">
@@ -128,7 +131,7 @@
 		top: 0;
 		z-index: 10;
 		border-bottom: 1px solid var(--color-border, var(--border, #262b36));
-		background: rgba(15, 17, 21, 0.85);
+		background: rgba(21, 24, 31, 0.85);
 		backdrop-filter: blur(8px);
 	}
 
@@ -145,10 +148,25 @@
 
 	.brand {
 		display: flex;
-		flex-direction: column;
-		gap: 0.1rem;
+		flex-direction: row;
+		align-items: center;
+		gap: 0.7rem;
 		color: var(--color-text, var(--text, #f3f4f6));
 		text-decoration: none;
+	}
+
+	.brand-logo {
+		flex: 0 0 auto;
+		width: 2.375rem;
+		height: 2.375rem;
+		border-radius: var(--radius-sm, 6px);
+		display: block;
+	}
+
+	.brand-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
 	}
 
 	.brand-name {

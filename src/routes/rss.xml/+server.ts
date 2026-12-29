@@ -26,12 +26,13 @@ function absolutizeRootUrls(html: string, baseUrl: string): string {
 
 export function GET() {
 	const posts = getAllPostsForFeed();
+	const normalizedSiteUrl = site.siteUrl.replace(/\/+$/, '');
 
 	const itemsXml = posts
 		.map((post) => {
-			const postUrl = `${site.siteUrl}/logbook/${post.slug}`;
-			const rawHtml = marked.parse(post.markdown, { async: false }) as string;
-			const html = absolutizeRootUrls(rawHtml, site.siteUrl);
+			const postUrl = `${normalizedSiteUrl}/logbook/${post.slug}`;
+			const rawHtml = marked.parse(post.markdown, { async: false });
+			const html = absolutizeRootUrls(rawHtml, normalizedSiteUrl);
 
 			return `
 		<item>
@@ -49,10 +50,15 @@ export function GET() {
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>${escapeXml(site.authorName)} — Sci-Fi Saga &amp; Field Notes</title>
-		<link>${site.siteUrl}</link>
+		<link>${normalizedSiteUrl}</link>
 		<description>${escapeXml(site.siteDescription)}</description>
 		<language>en-us</language>
-		<atom:link href="${site.siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
+		<atom:link href="${normalizedSiteUrl}/rss.xml" rel="self" type="application/rss+xml" />
+		<image>
+			<url>${normalizedSiteUrl}/rss-icon.png</url>
+			<title>${escapeXml(site.authorName)} — Sci-Fi Saga &amp; Field Notes</title>
+			<link>${normalizedSiteUrl}</link>
+		</image>
 		${itemsXml}
 	</channel>
 </rss>`;
